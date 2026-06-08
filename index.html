@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ficha de Cadastro Imobiliário - Trinort</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #030811; 
+            --bg-card: #0a1829; 
+            --bg-input: #040b14; 
+            --border-color: #1a365d; 
+            --text-main: #ffffff; 
+            --text-muted: #b3c5d7; 
+            --btn-gradient: linear-gradient(90deg, #0d47a1 0%, #1976d2 50%, #82b1ff 100%); 
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .site-header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            filter: brightness(0) invert(1); 
+        }
+
+        .form-container {
+            background-color: var(--bg-card);
+            max-width: 800px;
+            width: 90%;
+            border-radius: 12px;
+            padding: 50px;
+            box-sizing: border-box;
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.5);
+            margin-bottom: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            font-family: var(--font-main);
+            font-size: 15px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .form-group input::placeholder {
+            color: #4a5d78;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.25);
+        }
+
+        .alert-box {
+            background-color: rgba(25, 118, 210, 0.1);
+            border-left: 4px solid #1976d2;
+            padding: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .alert-box strong {
+            color: #82b1ff;
+        }
+
+        .btn-add-small {
+            background: transparent;
+            color: #82b1ff;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-main);
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .btn-add-small:hover {
+            text-decoration: underline;
+        }
+
+        .boundary-extra-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-remove-small {
+            background: rgba(211, 47, 47, 0.1);
+            color: #ff5252;
+            border: 1px solid #d32f2f;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 45px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove-small:hover {
+            background: #d32f2f;
+            color: #ffffff;
+        }
+
+        .submit-btn {
+            background: var(--btn-gradient);
+            color: #ffffff;
+            font-family: var(--font-main);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 20px 15px; margin-bottom: 25px; }
+            .logo-container img { max-width: 140px; }
+            .form-container { width: 95%; padding: 30px 20px; margin-bottom: 30px; }
+            .form-grid { grid-template-columns: 1fr; gap: 15px; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <img src="https://trinort.com/wp-content/uploads/2026/01/LOGO-TRINORT-.webp" alt="Logo Trinort">
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div class="form-title">FICHA DE CADASTRO IMOBILIÁRIO</div>
+
+        <form action="https://formspree.io/f/xqejvnpk" method="POST">
+            
+            <div class="section-title">1. Proprietário</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Nome Completo ou Razão Social:</label>
+                    <input type="text" name="Nome Completo" placeholder="Digite o nome do proprietário" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF ou CNPJ:</label>
+                    <input type="text" name="Documento" placeholder="000.000.000-00" required>
+                </div>
+                <div class="form-group">
+                    <label>Email do Cliente:</label>
+                    <input type="email" name="email" placeholder="Para contato" required>
+                </div>
+            </div>
+
+            <div class="section-title">2. Dados do Imóvel</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Endereço Completo:</label>
+                    <input type="text" name="Endereço do Imóvel" placeholder="Rua, Número, Bairro, Cidade, Estado" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Número da Matrícula ou Inscrição:</label>
+                    <input type="text" name="Matrícula do Imóvel" placeholder="Nº da Matrícula" required>
+                </div>
+            </div>
+
+            <div class="section-title">3. Confrontantes (Vizinhos de Divisa)</div>
+            
+            <div class="alert-box">
+                <strong>* Observação importante:</strong> A referência do lado direito ou esquerdo deve ser considerada de dentro do imóvel olhando para a rua.
+            </div>
+
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label>Frente (Nome da Rua):</label>
+                    <input type="text" name="Frente (Nome da Rua)" placeholder="Ex: Rua Principal" required>
+                </div>
+
+                <div class="form-group" id="container_fundos">
+                    <label>Fundos (N° Matrícula ou Inscrição):</label>
+                    <input type="text" name="Fundos (Principal)" placeholder="Nº da Matrícula" required style="margin-bottom: 15px;">
+                    <div id="wrapper_fundos"></div>
+                    <button type="button" class="btn-add-small" onclick="adicionarConfrontante('wrapper_fundos', 'Fundos (Secundário)')">+ Adicionar confrontante</button>
+                </div>
+
+                <div class="form-group" id="container_direito">
+                    <label>Lado Direito (N° Matrícula ou Inscrição):</label>
+                    <input type="text" name="Lado Direito (Principal)" placeholder="Nº da Matrícula" required style="margin-bottom: 15px;">
+                    <div id="wrapper_direito"></div>
+                    <button type="button" class="btn-add-small" onclick="adicionarConfrontante('wrapper_direito', 'Lado Direito (Secundário)')">+ Adicionar confrontante</button>
+                </div>
+
+                <div class="form-group" id="container_esquerdo">
+                    <label>Lado Esquerdo (N° Matrícula ou Inscrição):</label>
+                    <input type="text" name="Lado Esquerdo (Principal)" placeholder="Nº da Matrícula" required style="margin-bottom: 15px;">
+                    <div id="wrapper_esquerdo"></div>
+                    <button type="button" class="btn-add-small" onclick="adicionarConfrontante('wrapper_esquerdo', 'Lado Esquerdo (Secundário)')">+ Adicionar confrontante</button>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">ENVIAR FICHA DE CADASTRO</button>
+            
+        </form>
+    </div>
+
+    <script>
+        // SCRIPT DE ADICIONAR CONFRONTANTES NA MESMA COLUNA
+        function adicionarConfrontante(wrapperId, inputName) {
+            const wrapper = document.getElementById(wrapperId);
+            
+            const divRow = document.createElement('div');
+            divRow.className = 'boundary-extra-row';
+            
+            divRow.innerHTML = `
+                <input type="text" name="${inputName}" placeholder="Nº da Matrícula" required>
+                <button type="button" class="btn-remove-small" title="Remover" onclick="this.parentElement.remove()">X</button>
+            `;
+            
+            wrapper.appendChild(divRow);
+        }
+    </script>
+</body>
+</html>
